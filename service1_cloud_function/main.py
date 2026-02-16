@@ -12,9 +12,9 @@ FORBIDDEN_COUNTRIES = {
 }
 
 # Env vars set during deployment
-BUCKET_NAME = os.environ["BUCKET_NAME"]          # pagerank-bu-ap178152
-PREFIX = os.environ.get("PREFIX", "webgraph_v2/")  # webgraph_v2/
-TOPIC_NAME = os.environ["TOPIC_NAME"]            # projects/<id>/topics/<topic>
+BUCKET_NAME = os.environ["BUCKET_NAME"]              # e.g., pagerank-bu-ap178152
+PREFIX = os.environ.get("PREFIX", "webgraph_v2/")    # e.g., webgraph_v2/
+TOPIC_NAME = os.environ["TOPIC_NAME"]                # full topic path or name
 
 storage_client = storage.Client()
 publisher = pubsub_v1.PublisherClient()
@@ -59,7 +59,7 @@ def http_files(request):
     # Read from bucket/prefix
     object_name = filename
     if PREFIX and not filename.startswith(PREFIX):
-        object_name = PREFIX + filename  # webgraph_v2/0.html
+        object_name = PREFIX + filename
 
     bucket = storage_client.bucket(BUCKET_NAME)
     blob = bucket.blob(object_name)
